@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selección de coches</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .bmw {
+        background-image: url(imagenes-coches/bmw.jpg);
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        width: 500px;
+        height: 500px;
+      }
+
+      .mercedes {
+        background-image: url(imagenes-coches/mercedes.jpg);
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        width: 500px;
+        height: 500px;
+      }
+
+      .audi {
+        background-image: url(imagenes-coches/audi.jpg);
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        width: 500px;
+        height: 500px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Selección de coches</h1>
+    <div class="mostrar-img"></div>
+    <select id="marca" name="marca">
+      <option value="">Selecciona coche</option>
+      <option value="BMW">BMW</option>
+      <option value="Mercedes">Mercedes</option>
+      <option value="Audi">Audi</option>
+    </select>
+    <button id="boton_ver_coche">Ver</button>
+    <script>
+      // Crear función para mostrar la imagen del coche seleccionado
+      const mostrarImg = document.querySelector(".mostrar-img");
+      const selectMarca = document.querySelector("#marca");
+      const botonVerCoche = document.querySelector("#boton_ver_coche");
+      // Añadir evento que al seleccionar una marca y pulsar el botón muestre la imagen del coche seleccionado
+      botonVerCoche.addEventListener("click", mostrarCoche);
+      function mostrarCoche() {
+        const marcaSeleccionada = selectMarca.value;
+        if (marcaSeleccionada === "BMW") {
+          mostrarImg.className = "mostrar-img bmw";
+        } else if (marcaSeleccionada === "Mercedes") {
+          mostrarImg.className = "mostrar-img mercedes";
+        } else if (marcaSeleccionada === "Audi") {
+          mostrarImg.className = "mostrar-img audi";
+        } else {
+          mostrarImg.className = "mostrar-img";
+        }
+      }
+    </script>
+  </body>
+</html>
