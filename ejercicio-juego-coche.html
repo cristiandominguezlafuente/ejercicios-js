@@ -1,11 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Juego Coche</title>
-</head>
-<body>
-    
-</body>
+    <style>
+      body {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+      }
+
+      .coche {
+        background-image: url(imagenes-coches/coche.png);
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: absolute;
+        width: 100px;
+        height: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>¡Bienvenido al juego del coche!</h1>
+    <p>Para jugar, mueve el coche con las flechas del teclado.</p>
+    <div class="coche"></div>
+    <script>
+      const coche = document.querySelector(".coche");
+      coche.addEventListener("mover", moverCoche);
+    </script>
+  </body>
 </html>
